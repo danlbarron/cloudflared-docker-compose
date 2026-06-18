@@ -1,0 +1,15 @@
+services:
+  tunnel:
+    container_name: app-tunnel
+    image: cloudflare/cloudflared:latest
+    networks:
+      - shared
+    restart: unless-stopped
+    command: tunnel run --url
+    environment:
+      - TUNNEL_TOKEN={token}
+
+networks:
+  shared:
+    name: app-tunnel-network
+    external: true
