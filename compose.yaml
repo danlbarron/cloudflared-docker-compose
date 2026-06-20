@@ -5,7 +5,7 @@ services:
     networks:
       - shared
     restart: unless-stopped
-    command: tunnel run --url
+    command: tunnel --no-autoupdate run
     environment:
       - TUNNEL_TOKEN={token}
 
